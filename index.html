@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027年週末親子活動 · 朋友興趣調查</title>
+<style>
+:root { --primary:#1b5e20; --accent:#ff6f00; --bg:#f8fafc; --card:#fff; }
+body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans TC",sans-serif; line-height:1.65; color:#1a1a1a; background:var(--bg); margin:0; }
+header { background:linear-gradient(135deg,#1b5e20,#388e3c); color:white; padding:3rem 1.5rem 2.5rem; text-align:center; }
+header h1 { margin:0 0 .4rem; font-size:2rem; }
+.container { max-width:920px; margin:0 auto; padding:1.8rem 1.2rem; }
+.intro, .month-section, form { background:var(--card); border-radius:16px; padding:1.6rem; margin-bottom:1.4rem; box-shadow:0 4px 16px rgba(0,0,0,.06); }
+.month-title { background:linear-gradient(90deg,#e8f5e9,#f1f8e9); color:var(--primary); padding:1rem 1.3rem; font-weight:700; margin:-1.6rem -1.6rem 1rem; border-radius:16px 16px 0 0; }
+.activity { display:flex; gap:1rem; padding:1.1rem 0; border-bottom:1px solid #f0f0f0; }
+.activity:last-child { border-bottom:none; }
+.activity input { margin-top:.4rem; width:1.25rem; height:1.25rem; accent-color:var(--primary); }
+.activity-date { color:var(--accent); font-weight:700; }
+.activity-title { font-weight:700; margin:.2rem 0 .4rem; }
+.activity-desc { color:#555; margin:0 0 .6rem; }
+.edu { background:#f1f8e9; border-left:3px solid var(--primary); padding:.6rem .9rem; border-radius:0 8px 8px 0; font-size:.9rem; margin-top:.4rem; }
+.cat-tag { display:inline-block; padding:.2rem .6rem; border-radius:12px; font-size:.75rem; font-weight:600; color:white; margin-right:.4rem; }
+.en { color:#666; font-style:italic; font-size:.88rem; display:block; margin-top:.1rem; }
+.filter-group { margin-bottom:1rem; }
+.filter-group h3 { margin:0 0 .5rem; font-size:.95rem; color:#555; text-align:center; }
+.filter { text-align:center; }
+.filter button { background:white; color:var(--primary); border:1.5px solid var(--primary); margin:.25rem; padding:.4rem .9rem; border-radius:20px; cursor:pointer; font-weight:600; font-size:.85rem; }
+.filter button.active { background:var(--primary); color:white; }
+.cat-filter button { border-color:#666; color:#333; }
+button[type=submit] { background:linear-gradient(135deg,var(--primary),#2e7d32); color:white; border:none; padding:.9rem 2rem; border-radius:10px; width:100%; font-weight:700; cursor:pointer; }
+.form-group { margin-bottom:1rem; }
+label { display:block; font-weight:600; margin-bottom:.3rem; }
+input, textarea { width:100%; padding:.75rem; border:1px solid #ddd; border-radius:10px; font-family:inherit; }
+.categories { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center; margin:1rem 0; }
+.cat-badge { padding:.3rem .75rem; border-radius:20px; font-size:.82rem; font-weight:600; color:white; }
+</style>
+</head>
+<body>
+<header>
+  <h1>2027年週末親子活動<br><span style="font-size:.7em;font-weight:500">2027 Weekend Parent-Child Activities</span></h1>
+  <p>朋友興趣調查 · 等個仔3歲呢一年認識休士頓<br><span style="font-size:.9em">Friends Interest Survey</span></p>
+</header>
+<div class="container">
+  <div class="intro">
+    <p>大家好！我為2027年安排咗全年週末親子活動。請用下面嘅月份或分類篩選，再剔低有興趣嘅活動。<br><span class="en">Hi! I've planned weekend activities for 2027. Use the month or category filters below, then check the ones you're interested in.</span></p>
+    
+  </div>
+
+  <div class="filter-group">
+    <h3>按月份篩選 / Filter by Month</h3>
+    <div class="filter" id="monthFilter">
+      <button type="button" class="active" data-filter="all" onclick="filterBy('month','all')">全部 All</button>
+      <button type="button" data-filter="1月" onclick="filterBy('month','1月')">1月 Jan</button>
+      <button type="button" data-filter="2月" onclick="filterBy('month','2月')">2月 Feb</button>
+      <button type="button" data-filter="3月" onclick="filterBy('month','3月')">3月 Mar</button>
+      <button type="button" data-filter="4月" onclick="filterBy('month','4月')">4月 Apr</button>
+      <button type="button" data-filter="5月" onclick="filterBy('month','5月')">5月 May</button>
+      <button type="button" data-filter="6月" onclick="filterBy('month','6月')">6月 Jun</button>
+      <button type="button" data-filter="7月" onclick="filterBy('month','7月')">7月 Jul</button>
+      <button type="button" data-filter="8月" onclick="filterBy('month','8月')">8月 Aug</button>
+      <button type="button" data-filter="9月" onclick="filterBy('month','9月')">9月 Sep</button>
+      <button type="button" data-filter="10月" onclick="filterBy('month','10月')">10月 Oct</button>
+      <button type="button" data-filter="11月" onclick="filterBy('month','11月')">11月 Nov</button>
+      <button type="button" data-filter="12月" onclick="filterBy('month','12月')">12月 Dec</button>
+    </div>
+  </div>
+
+  <div class="filter-group">
+    <h3>按分類篩選 / Filter by Category</h3>
+    <div class="filter cat-filter" id="catFilter">
+      <button type="button" class="active" data-filter="all" onclick="filterBy('cat','all')">全部 All</button>
+      <button type="button" data-filter="語言溝通" onclick="filterBy('cat','語言溝通')" style="border-color:#1976d2;color:#1976d2">語言溝通 Language</button>
+      <button type="button" data-filter="大肌肉同身體" onclick="filterBy('cat','大肌肉同身體')" style="border-color:#e65100;color:#e65100">大肌肉 Gross Motor</button>
+      <button type="button" data-filter="科學探索" onclick="filterBy('cat','科學探索')" style="border-color:#6a1b9a;color:#6a1b9a">科學探索 Science</button>
+      <button type="button" data-filter="自然同環境" onclick="filterBy('cat','自然同環境')" style="border-color:#2e7d32;color:#2e7d32">自然環境 Nature</button>
+      <button type="button" data-filter="文化同社會" onclick="filterBy('cat','文化同社會')" style="border-color:#c62828;color:#c62828">文化社會 Culture</button>
+      <button type="button" data-filter="情緒同自理" onclick="filterBy('cat','情緒同自理')" style="border-color:#f57c00;color:#f57c00">情緒自理 Emotion</button>
+    </div>
+  </div>
+<div class="month-section" data-month="1月"><h2 class="month-title">1月：3歲生日月<span class="en">January</span></h2><div class="activity" data-cat="語言溝通"><input type="checkbox" name="活動_1月2–3日" value="有興趣">
+<div class="activity-content"><div class="activity-date">1月2–3日 <span class="en">/ Jan 2–3</span></div>
+<div class="activity-title">Zoo Lights<span class="en">Zoo Lights</span></div>
+<p class="activity-desc">傍晚入動物園睇燈飾。<span class="en">Visit zoo lights.</span></p>
+<span class="cat-tag" style="background:#1976d2">語言溝通 Language</span>
+<div class="edu"><strong>教育意義:</strong> 練習講顏色同動物名。<span class="en">Practice colors and animals.</span></div></div></div><div class="activity" data-cat="語言溝通"><input type="checkbox" name="活動_1月9–10日" value="有興趣">
+<div class="activity-content"><div class="activity-date">1月9–10日 <span class="en">/ Jan 9–10</span></div>
+<div class="activity-title">圖書館揀書<span class="en">Library Books</span></div>
+<p class="activity-desc">去圖書館揀書。<span class="en">Pick books at library.</span></p>
+<span class="cat-tag" style="background:#1976d2">語言溝通 Language</span>
+<div class="edu"><strong>教育意義:</strong> 練習細細聲講嘢。<span class="en">Practice speaking quietly.</span></div></div></div><div class="activity" data-cat="自然同環境"><input type="checkbox" name="活動_1月16–17日" value="有興趣">
+<div class="activity-content"><div class="activity-date">1月16–17日 <span class="en">/ Jan 16–17</span></div>
+<div class="activity-title">Cullinan Park<span class="en">Cullinan Park</span></div>
+<p class="activity-desc">行木板路。<span class="en">Walk the boardwalk.</span></p>
+<span class="cat-tag" style="background:#2e7d32">自然同環境 Nature</span>
+<div class="edu"><strong>教育意義:</strong> 練習觀察同分類。<span class="en">Practice observation.</span></div></div></div><div class="activity" data-cat="情緒同自理"><input type="checkbox" name="活動_1月23–24日" value="有興趣">
+<div class="activity-content"><div class="activity-date">1月23–24日 <span class="en">/ Jan 23–24</span></div>
+<div class="activity-title">3歲生日會<span class="en">Birthday Party</span></div>
+<p class="activity-desc">開生日會。<span class="en">Birthday party.</span></p>
+<span class="cat-tag" style="background:#f57c00">情緒同自理 Emotion</span>
+<div class="edu"><strong>教育意義:</strong> 練習招呼朋友。<span class="en">Practice greeting friends.</span></div></div></div><div class="activity" data-cat="大肌肉同身體"><input type="checkbox" name="活動_1月30–31日" value="有興趣">
+<div class="activity-content"><div class="activity-date">1月30–31日 <span class="en">/ Jan 30–31</span></div>
+<div class="activity-title">公園跑跳<span class="en">Park Play</span></div>
+<p class="activity-desc">去公園玩。<span class="en">Play at park.</span></p>
+<span class="cat-tag" style="background:#e65100">大肌肉同身體 Gross Motor</span>
+<div class="edu"><strong>教育意義:</strong> 練習平衡。<span class="en">Practice balance.</span></div></div></div></div><div class="month-section" data-month="2月"><h2 class="month-title">2月：新年同恐龍<span class="en">February</span></h2><div class="activity" data-cat="文化同社會"><input type="checkbox" name="活動_2月6–7日" value="有興趣">
+<div class="activity-content"><div class="activity-date">2月6–7日 <span class="en">/ Feb 6–7</span></div>
+<div class="activity-title">農曆新年<span class="en">Lunar New Year</span></div>
+<p class="activity-desc">過新年。<span class="en">Celebrate New Year.</span></p>
+<span class="cat-tag" style="background:#c62828">文化同社會 Culture</span>
+<div class="edu"><strong>教育意義:</strong> 學講恭喜發財。<span class="en">Learn Gong Hei Fat Choy.</span></div></div></div><div class="activity" data-cat="科學探索"><input type="checkbox" name="活動_2月20–21日" value="有興趣">
+<div class="activity-content"><div class="activity-date">2月20–21日 <span class="en">/ Feb 20–21</span></div>
+<div class="activity-title">睇恐龍<span class="en">Dinosaurs</span></div>
+<p class="activity-desc">去博物館睇恐龍。<span class="en">See dinosaurs.</span></p>
+<span class="cat-tag" style="background:#6a1b9a">科學探索 Science</span>
+<div class="edu"><strong>教育意義:</strong> 練習比較大細。<span class="en">Practice comparing sizes.</span></div></div></div></div><div class="month-section" data-month="3月"><h2 class="month-title">3月：牛仔節<span class="en">March</span></h2><div class="activity" data-cat="自然同環境"><input type="checkbox" name="活動_3月6–7日" value="有興趣">
+<div class="activity-content"><div class="activity-date">3月6–7日 <span class="en">/ Mar 6–7</span></div>
+<div class="activity-title">RodeoHouston<span class="en">Rodeo</span></div>
+<p class="activity-desc">去牛仔節。<span class="en">Go to Rodeo.</span></p>
+<span class="cat-tag" style="background:#2e7d32">自然同環境 Nature</span>
+<div class="edu"><strong>教育意義:</strong> 認識農場動物。<span class="en">Learn about farm animals.</span></div></div></div></div><div class="month-section" data-month="4月"><h2 class="month-title">4月：動物園<span class="en">April</span></h2><div class="activity" data-cat="自然同環境"><input type="checkbox" name="活動_4月17–18日" value="有興趣">
+<div class="activity-content"><div class="activity-date">4月17–18日 <span class="en">/ Apr 17–18</span></div>
+<div class="activity-title">Houston Zoo<span class="en">Houston Zoo</span></div>
+<p class="activity-desc">去動物園。<span class="en">Visit the zoo.</span></p>
+<span class="cat-tag" style="background:#2e7d32">自然同環境 Nature</span>
+<div class="edu"><strong>教育意義:</strong> 練習動物名。<span class="en">Practice animal names.</span></div></div></div></div><div class="month-section" data-month="5月"><h2 class="month-title">5月：博物館<span class="en">May</span></h2><div class="activity" data-cat="科學探索"><input type="checkbox" name="活動_5月1–2日" value="有興趣">
+<div class="activity-content"><div class="activity-date">5月1–2日 <span class="en">/ May 1–2</span></div>
+<div class="activity-title">兒童博物館<span class="en">Children's Museum</span></div>
+<p class="activity-desc">玩水區。<span class="en">Water zone.</span></p>
+<span class="cat-tag" style="background:#6a1b9a">科學探索 Science</span>
+<div class="edu"><strong>教育意義:</strong> 感官探索。<span class="en">Sensory exploration.</span></div></div></div></div><div class="month-section" data-month="6月"><h2 class="month-title">6月：游泳<span class="en">June</span></h2><div class="activity" data-cat="大肌肉同身體"><input type="checkbox" name="活動_6月12–13日" value="有興趣">
+<div class="activity-content"><div class="activity-date">6月12–13日 <span class="en">/ Jun 12–13</span></div>
+<div class="activity-title">游泳班<span class="en">Swim Class</span></div>
+<p class="activity-desc">試堂游泳。<span class="en">Try swim class.</span></p>
+<span class="cat-tag" style="background:#e65100">大肌肉同身體 Gross Motor</span>
+<div class="edu"><strong>教育意義:</strong> 水中信心。<span class="en">Water confidence.</span></div></div></div></div><div class="month-section" data-month="7月"><h2 class="month-title">7月：煙花<span class="en">July</span></h2><div class="activity" data-cat="文化同社會"><input type="checkbox" name="活動_7月3–4日" value="有興趣">
+<div class="activity-content"><div class="activity-date">7月3–4日 <span class="en">/ Jul 3–4</span></div>
+<div class="activity-title">國慶煙花<span class="en">Fireworks</span></div>
+<p class="activity-desc">睇煙花。<span class="en">Watch fireworks.</span></p>
+<span class="cat-tag" style="background:#c62828">文化同社會 Culture</span>
+<div class="edu"><strong>教育意義:</strong> 練習等待。<span class="en">Practice waiting.</span></div></div></div></div><div class="month-section" data-month="8月"><h2 class="month-title">8月：太空<span class="en">August</span></h2><div class="activity" data-cat="科學探索"><input type="checkbox" name="活動_8月21–22日" value="有興趣">
+<div class="activity-content"><div class="activity-date">8月21–22日 <span class="en">/ Aug 21–22</span></div>
+<div class="activity-title">太空中心<span class="en">Space Center</span></div>
+<p class="activity-desc">去太空中心。<span class="en">Visit Space Center.</span></p>
+<span class="cat-tag" style="background:#6a1b9a">科學探索 Science</span>
+<div class="edu"><strong>教育意義:</strong> 認識太空。<span class="en">Learn about space.</span></div></div></div></div><div class="month-section" data-month="9月"><h2 class="month-title">9月：中秋<span class="en">September</span></h2><div class="activity" data-cat="文化同社會"><input type="checkbox" name="活動_9月18–19日" value="有興趣">
+<div class="activity-content"><div class="activity-date">9月18–19日 <span class="en">/ Sep 18–19</span></div>
+<div class="activity-title">中秋節<span class="en">Mid-Autumn</span></div>
+<p class="activity-desc">提燈籠。<span class="en">Lanterns.</span></p>
+<span class="cat-tag" style="background:#c62828">文化同社會 Culture</span>
+<div class="edu"><strong>教育意義:</strong> 傳統節日。<span class="en">Traditional festival.</span></div></div></div></div><div class="month-section" data-month="10月"><h2 class="month-title">10月：萬聖節<span class="en">October</span></h2><div class="activity" data-cat="情緒同自理"><input type="checkbox" name="活動_10月30–31日" value="有興趣">
+<div class="activity-content"><div class="activity-date">10月30–31日 <span class="en">/ Oct 30–31</span></div>
+<div class="activity-title">萬聖節<span class="en">Halloween</span></div>
+<p class="activity-desc">扮嘢。<span class="en">Costumes.</span></p>
+<span class="cat-tag" style="background:#f57c00">情緒同自理 Emotion</span>
+<div class="edu"><strong>教育意義:</strong> 社交禮儀。<span class="en">Social manners.</span></div></div></div></div><div class="month-section" data-month="11月"><h2 class="month-title">11月：聖誕燈<span class="en">November</span></h2><div class="activity" data-cat="文化同社會"><input type="checkbox" name="活動_11月20–21日" value="有興趣">
+<div class="activity-content"><div class="activity-date">11月20–21日 <span class="en">/ Nov 20–21</span></div>
+<div class="activity-title">Zoo Lights<span class="en">Zoo Lights</span></div>
+<p class="activity-desc">聖誕燈飾。<span class="en">Holiday lights.</span></p>
+<span class="cat-tag" style="background:#c62828">文化同社會 Culture</span>
+<div class="edu"><strong>教育意義:</strong> 節慶氣氛。<span class="en">Festive atmosphere.</span></div></div></div></div><div class="month-section" data-month="12月"><h2 class="month-title">12月：聖誕<span class="en">December</span></h2><div class="activity" data-cat="情緒同自理"><input type="checkbox" name="活動_12月25–26日" value="有興趣">
+<div class="activity-content"><div class="activity-date">12月25–26日 <span class="en">/ Dec 25–26</span></div>
+<div class="activity-title">聖誕屋企<span class="en">Christmas Home</span></div>
+<p class="activity-desc">回顧相片。<span class="en">Review photos.</span></p>
+<span class="cat-tag" style="background:#f57c00">情緒同自理 Emotion</span>
+<div class="edu"><strong>教育意義:</strong> 回顧感恩。<span class="en">Reflection and gratitude.</span></div></div></div></div>
+  <form action="https://formsubmit.co/victork24@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="2027親子活動興趣回覆">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" style="display:none">
+    <h2>聯絡資料 / Contact</h2>
+    <div class="form-group"><label>姓名 Name *</label><input type="text" name="姓名" required></div>
+    <div class="form-group"><label>聯絡方式 Contact *</label><input type="text" name="聯絡方式" required></div>
+    <div class="form-group"><label>人數 Number of people</label><input type="text" name="人數"></div>
+    <div class="form-group"><label>留言 Comments</label><textarea name="留言"></textarea></div>
+    <button type="submit">提交 Submit</button>
+    <p style="text-align:center;font-size:.85rem;color:#666;margin-top:1rem">回覆會寄到 victork24@gmail.com</p>
+  </form>
+</div>
+<footer style="text-align:center;padding:2rem;color:#666">2027年週末親子活動興趣調查 · Houston</footer>
+<script>
+let currentMonth = 'all';
+let currentCat = 'all';
+
+function filterBy(type, value) {
+  if (type === 'month') {
+    currentMonth = value;
+    document.querySelectorAll('#monthFilter button').forEach(b => b.classList.toggle('active', b.dataset.filter === value));
+  } else {
+    currentCat = value;
+    document.querySelectorAll('#catFilter button').forEach(b => b.classList.toggle('active', b.dataset.filter === value));
+  }
+  applyFilters();
+}
+
+function applyFilters() {
+  document.querySelectorAll('.month-section').forEach(section => {
+    const monthMatch = currentMonth === 'all' || section.dataset.month === currentMonth;
+    let anyVisible = false;
+    section.querySelectorAll('.activity').forEach(act => {
+      const cat = act.dataset.cat || '';
+      const catMatch = currentCat === 'all' || cat === currentCat;
+      const show = monthMatch && catMatch;
+      act.style.display = show ? 'flex' : 'none';
+      if (show) anyVisible = true;
+    });
+    section.style.display = anyVisible ? 'block' : 'none';
+  });
+}
+</script>
+</body></html>
